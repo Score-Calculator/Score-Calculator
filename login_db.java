@@ -13,6 +13,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import classe.Student;
+import classe.Prof;
+import jakarta.servlet.http.HttpSession;
 
 
 @WebServlet("/login_db")
@@ -52,7 +54,8 @@ public class login_db extends HttpServlet
 			
 	    	String sql="SELECT * FROM student";
 	    	PreparedStatement ps=con.prepareStatement(sql);
-	    	ResultSet rs= ps.executeQuery();	    	
+	    	ResultSet rs= ps.executeQuery();	  
+			boolean trouve= false;  	
 	    	
 	    	List<String[]> etudiant= new ArrayList<>();
 	    	
@@ -62,7 +65,7 @@ public class login_db extends HttpServlet
 	    		String pass = rs.getString("password"); 
 			    int id = rs.getInt("id");
 			    
-			    if(nom.equals(name_user) && pass.equals(password_user))
+			    if (nom.equals(name_user) && pass.equals(password_user))
 			    {
 			    	Student s= new Student();
 			    	s.name=nom;
@@ -70,12 +73,40 @@ public class login_db extends HttpServlet
 			    	s.mail=rs.getString("mail");
 			    	s.id=rs.getInt("id");
 			    	
-			    	request.setAttribute("student", s);
-			    	response.sendRedirect("etudiant");
+					HttpSession session = request.getSession();
+					session.setAttribute("student", s);
+					response.sendRedirect(request.getContextPath() + "/etudiant");
+					trouve=true;
+					return;
 			    }
 			    
 			    etudiant.add( new String[] {String.valueOf(id),nom, password,rs.getString("mail")});
 	    	}
+
+			if(trouve==false)
+			{
+                String sql="SELECT * FROM prof";
+				PreparedStatement ps=con.prepareStatement(sql);
+				ResultSet rs= ps.executeQuery();
+
+				while(rs.next())
+				{
+					String nom=rs.getString("name");
+					String pass=rs.getString("password");
+					int id=rs.getInt("id");
+
+					if(nom.equals(name_user) && pass.equals(password_user))
+					{
+						Prof p= new Prof(id,nom,pass,rs.getString("mail"));
+						HttpSession session = request.getSession();
+                    	session.setAttribute("prof", p); //crée la session du prof 
+						response.sendRedirect(request.getContextPath() + "/Choix");
+						return;
+					}
+				}
+
+
+			}
 	    	ps.close();
 	    	rs.close();
 		}
@@ -86,3 +117,6 @@ public class login_db extends HttpServlet
 	}
 
 }
+
+
+@

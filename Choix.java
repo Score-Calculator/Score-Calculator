@@ -23,6 +23,21 @@ public class Choix extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
+
+
+		HttpSession session = request.getSession(false);
+		if (session == null || session.getAttribute("prof") == null) //si session non trouvé redirection vers login  
+		{
+        	response.sendRedirect(request.getContextPath() + "/login.jsp");
+        	return;
+        }		
+
+		Prof prof = (Prof) session.getAttribute("prof"); // récupère les identifiants du prof de sa session 
+
+		//interogation du BDD pour afficher la liste du choix pour remplacer les données simuler.
+
+
+
 		// Test de variable
 		Prof prof = new Prof();
 		prof.setName("Rakoto Stella");
@@ -43,7 +58,11 @@ public class Choix extends HttpServlet {
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException 
+	{
 		doGet(request, response);
+      
+	  //récupération des choix du prof,puis retour des listes d'étudiants avec notes selon le choix dans le BDD 
+
 	}
 }
