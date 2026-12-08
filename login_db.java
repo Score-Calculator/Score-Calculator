@@ -74,7 +74,7 @@ public class login_db extends HttpServlet
 			    	response.sendRedirect("etudiant");
 			    }
 			    
-			    etudiant.add( new String[] {String.valueOf(id),nom, password,mail});
+			    etudiant.add( new String[] {String.valueOf(id),nom, password,rs.getString("mail")});
 	    	}
 	    	ps.close();
 	    	rs.close();
