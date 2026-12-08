@@ -1,0 +1,49 @@
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import classe.Prof;
+
+/**
+ * Prépare les choix du professeur et les envoie à boite_choix_test.jsp
+ */
+@WebServlet("/Choix")
+public class Choix extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		// Test de variable
+		Prof prof = new Prof();
+		prof.setName("Rakoto Stella");
+		prof.setListeMentions(new ArrayList<>(List.of(
+				"MISA", "Physique", "Gestion", "Droit")));
+
+		// LinkedHashMap garde l'ordre d'ajout : titre -> options de la liste
+		Map<String, List<String>> listes = new LinkedHashMap<>();
+		listes.put("Mention", prof.getListeMentions());
+		listes.put("Niveau", List.of("L1", "L2", "L3"));
+		listes.put("Semestre du bulletin", List.of("S1", "S2", "S3", "S4", "S5", "S6"));
+		listes.put("Matière", List.of("Anglais", "Programmation", "Mathématiques", "Réseau"));
+
+		request.setAttribute("prof", prof);
+		request.setAttribute("listes", listes);
+		request.getRequestDispatcher("boite_choix_test.jsp").forward(request, response);
+	}
+
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		doGet(request, response);
+	}
+}
