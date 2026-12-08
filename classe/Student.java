@@ -9,6 +9,12 @@ public class Student extends Personne
 	{
 		super();
 	}
+
+    public Student (int id, String name, String password, String mail, String mention, int niveau) {
+        super (id, name, password, mail);
+        this.mention = mention;
+        this.niveau = niveau;
+    }
 	
 	public void setNiveau(int niveau)
 	{

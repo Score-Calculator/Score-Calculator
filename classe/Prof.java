@@ -8,8 +8,14 @@ public class Prof extends Personne
 	
 	public Prof()
 	{
+        super ();
 		this.listeMentions = new ArrayList<>();
 	}
+
+    public Prof (int id, String name, String password, String mail) {
+        super (id, name, password, mail);
+        this.listeMentions = new Arraylist<>();
+    }
 	
 	public void setListeMentions(ArrayList<String> liste)
 	{
@@ -20,4 +26,8 @@ public class Prof extends Personne
 	{
 		return this.listeMentions;
 	}
+
+    public String addMetion (String mention) {
+        this.listeMentions.add (mention);
+    }
 }
