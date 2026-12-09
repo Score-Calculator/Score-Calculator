@@ -1,3 +1,4 @@
+package servlet;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 import classe.Prof;
+import dao.ChoixDAO;
 
 /**
  * Prépare les choix du professeur et les envoie à boite_choix_test.jsp
