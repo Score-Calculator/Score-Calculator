@@ -8,12 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Note;
-import util.DBConnection;//mise anle lien(chemin) makany amle base de donnée
+import util.DBConnection;//mise anle (chemin) makany amle base de donnée
 
-public class NoteDao {
+public class NoteDao 
+{
 
     // Toutes les notes d'un étudiant (tous semestres)
-    public List<Note> findByStudent(int studentId) throws SQLException 
+    public List<Note> noteStudent(int studentId) throws SQLException 
     {
         String sql = "SELECT student_id, matiere, semester, value "
                    + "FROM note WHERE student_id = ? "
@@ -36,7 +37,7 @@ public class NoteDao {
     }
 
     // Les notes d'un étudiant pour un seul semestre
-    public List<Note> findByStudentAndSemester(int studentId, int semester) throws SQLException 
+    public List<Note> noteStudentAndSemester(int studentId, int semester) throws SQLException 
     {
         String sql = "SELECT student_id, matiere, semester, value "
                    + "FROM note WHERE student_id = ? AND semester = ? "
@@ -79,6 +80,30 @@ public class NoteDao {
             }
         }
         return semesters;
+    }
+
+        // Récupère la moyenne d'un semestre, déjà calculée par l'autre groupe
+    // Retourne null s'il n'y a pas encore de moyenne pour ce semestre
+    public Double findMoyenne(int studentId, int semester) throws SQLException 
+    {
+        
+        String sql = "SELECT value FROM moyenne "
+                   + "WHERE student_id = ? AND semester = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) 
+        {
+            ps.setInt(1, studentId);
+            ps.setInt(2, semester);
+            try (ResultSet rs = ps.executeQuery()) 
+            {
+                if (rs.next()) 
+                {
+                    return rs.getDouble("value");
+                }
+            }
+        }
+        return null;
     }
 
     // Transforme une ligne de la base en objet Note
