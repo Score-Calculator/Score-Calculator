@@ -1,149 +1,144 @@
-{
-  box-sizing: border-box;
+ {
+    box-sizing: border-box;
 }
- 
+
 body {
-  margin: 0;
-  background: #F4F6F8;
-  color: #1A2230;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.4;
+    margin: 0;
+    background: #F5F7FA;
+    color: #263238;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
 }
- 
+
 .container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 20px;
 }
- 
+
+/* ===== En-tête ===== */
 .header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #D9DEE5;
+    background: white;
+    border-bottom: 1px solid #DDD;
 }
- 
+
 .header-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
 }
- 
+
 .brand {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
- 
+
 .brand-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #1D4E89;
+    font-size: 18px;
+    font-weight: bold;
+    color: #24558A;
 }
- 
+
 .brand-subtitle,
 .user-role {
-  font-size: 13px;
-  color: #5A6575;
+    font-size: 13px;
+    color: #667085;
 }
- 
+
 .user {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
- 
+
 .user-info {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
 }
- 
+
 .user-name {
-  font-weight: 600;
+    font-weight: bold;
 }
- 
+
 .btn-logout {
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid #8A94A3;
-  border-radius: 8px;
-  background: #FFFFFF;
-  color: #1A2230;
-  font-size: 15px;
-  cursor: pointer;
+    height: 42px;
+    padding: 0 15px;
+    border: 1px solid #999;
+    border-radius: 7px;
+    background: white;
+    color: #263238;
+    cursor: pointer;
 }
- 
+
 .btn-logout:hover {
-  background: #EEF1F5;
+    background: #F0F2F5;
 }
- 
-/* ===== Contenu ===== */
+
 .main {
-  padding-top: 28px;
-  padding-bottom: 48px;
+    padding: 25px 0 40px;
 }
- 
+
 .page-header h1 {
-  margin: 0;
-  font-size: 26px;
+    margin: 0;
+    font-size: 25px;
 }
- 
+
 .page-header p {
-  margin: 6px 0 20px;
-  color: #5A6575;
+    margin: 6px 0 18px;
+    color: #667085;
 }
- 
-/* ===== Carte des filtres ===== */
+
 .card {
-  background: #FFFFFF;
-  border: 1px solid #D9DEE5;
-  border-radius: 12px;
+    background: white;
+    border: 1px solid #DDD;
+    border-radius: 10px;
 }
- 
+
 .filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px;
 }
- 
+
 .field {
-  flex: 1 1 140px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
- 
+
 .field-mention {
-  flex: 2 1 260px;
+    flex: 2 1 260px;
 }
- 
+
 .field-matiere {
-  flex: 1 1 200px;
+    flex: 1 1 200px;
 }
- 
+
 .field label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #4A5565;
+    font-size: 13px;
+    font-weight: bold;
+    color: #505968;
 }
- 
+
 .field select {
-  height: 44px;
-  padding: 0 12px;
-  border: 1px solid #8A94A3;
-  border-radius: 8px;
-  background: #FFFFFF;
-  color: #1A2230;
-  font-size: 15px;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #AAA;
+    border-radius: 7px;
+    background: white;
+    color: #263238;
+    font-size: 15px;
 }
- 
+
 .field select:focus,
 .btn-logout:focus {
-  outline: 3px solid #7FA8DC;
-  outline-offset: 2px;
+    outline: 2px solid #80AADD;
+    outline-offset: 2px;
 }
- 

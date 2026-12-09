@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- En-tête -->
   <header class="header">
     <div class="container header-content">
       <div class="brand">
@@ -27,7 +26,6 @@
     </div>
   </header>
 
-  <!-- Contenu -->
   <main class="container main">
 
     <div class="page-header">
