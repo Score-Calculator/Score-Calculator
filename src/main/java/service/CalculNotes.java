@@ -12,6 +12,14 @@ public class CalculNotes
             throw new IllegalArgumentException("Il faut un crédit pour chaque note");
         }
 
+        for (double note : notes)
+        {
+            if (note < 0 || note > 20)
+            {
+                throw new IllegalArgumentException("Note invalide : " + note + " (entre 0 et 20)");
+            }
+        }
+
         double somme = 0;
         int totalCredits = 0;
 
@@ -38,4 +46,24 @@ public class CalculNotes
         return estValide(semestre1) && estValide(semestre2);
     }
 
+        public static String mention(double moyenne)
+    {
+        if (moyenne >= 16)
+        {
+            return "Très bien";
+        }
+        if (moyenne >= 14)
+        {
+            return "Bien";
+        }
+        if (moyenne >= 12)
+        {
+            return "Assez bien";
+        }
+        if (moyenne >= 10)
+        {
+            return "Passable";
+        }
+        return "Ajourné";
+    }
 }
