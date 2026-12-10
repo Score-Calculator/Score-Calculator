@@ -28,6 +28,16 @@ import dao.ChoixDAO;
 public class Choix extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
+	// Connexion à MySQL (à adapter à ta machine)
+	private static final String URL = "jdbc:mysql://localhost:3306/Main";
+	private static final String UTILISATEUR = "root";
+	private static final String MOT_DE_PASSE = "changeMe";
+
+	// Professeur de test, en attendant le login (2 = Rasoa Marie)
+	private static final int PROF_ID = 2;
+
+	/* Bientot changer l'utilisation des variables statiques en l'utilisation de base de donnee*/
+	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
