@@ -1,12 +1,12 @@
-package servlet;
+package com.servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import classe.Student;
-import dao.NoteDao;
-import model.Note;
+import com.classe.Student;
+import com.dao.NoteDao;
+import com.model.Note;
 
 import jakarta.servlet.ServletException;         
 import jakarta.servlet.annotation.WebServlet;
@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/notes")
-public class NotesServlet extends HttpServlet 
+public class NoteServlet extends HttpServlet 
 {
 
     private NoteDao noteDao = new NoteDao();

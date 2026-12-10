@@ -1,4 +1,4 @@
-package classe;
+package com.classe;
 
 public class Personne
 {

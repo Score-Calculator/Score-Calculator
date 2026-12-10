@@ -1,4 +1,4 @@
-package classe;
+package com.classe;
 
 import java.util.ArrayList;
 
@@ -14,7 +14,7 @@ public class Prof extends Personne
 
     public Prof (int id, String name, String password, String mail) {
         super (id, name, password, mail);
-        this.listeMentions = new Arraylist<>();
+        this.listeMentions = new ArrayList<>();
     }
 	
 	public void setListeMentions(ArrayList<String> liste)
@@ -27,7 +27,7 @@ public class Prof extends Personne
 		return this.listeMentions;
 	}
 
-    public String addMetion (String mention) {
+    public void addMetion (String mention) {
         this.listeMentions.add (mention);
     }
 }

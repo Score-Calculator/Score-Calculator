@@ -1,4 +1,4 @@
-package dao;
+package com.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,8 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.Note;
-import util.DBConnection;//mise anle (chemin) makany amle base de donnée
+import com.model.Note;
+import com.util.DBConnection;//mise anle (chemin) makany amle base de donnée
 
 public class NoteDao 
 {
