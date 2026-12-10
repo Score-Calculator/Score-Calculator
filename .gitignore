@@ -1,0 +1,5 @@
+
+# Fichiers générés, gardés seulement sur mon ordinateur
+/build/
+/target/
+*.class
