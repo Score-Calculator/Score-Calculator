@@ -20,6 +20,7 @@
       </section>
     </header>
     <main>
+      <form action="data">
       <section class="dropdowns">
         <div class="dropdown">
           <label for="mentions">Mention</label>
@@ -55,6 +56,8 @@
           </select>
         </div>
       </section>
+        <input type="submit" value="Save">
+      </form>
     </main>
   </body>
 </html>
