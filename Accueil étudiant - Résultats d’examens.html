@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil étudiant - Résultats d’examens</title>
+<meta name="claude:search" content="Tableau de bord étudiant d’une application universitaire de résultats d’examens (Université d’Antananarivo). On y consulte ses notes sur 20, son statut validé ou non validé, son parcours et les annonces. Interface blanche et bleue sobre, version étudiante d’un portail professeur de saisie des notes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" type="text/css" href="style/etudiant.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><h1>Résultats d’examens</h1><span>Université d’Antananarivo</span></div>
+    <div class="user">
+      <div class="who"><b>Andrianina Fanja</b><span>Étudiant(e)</span></div>
+      <button class="btn" type="button">Déconnexion</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="title">Bienvenue, Andrianina Fanja !</h2>
+  <p class="sub">Consultez vos résultats d’examens, suivez votre progression académique et restez informé de votre parcours universitaire.</p>
+
+  <section class="card info" id="infos" aria-label="Informations académiques">
+    <div><label>Mention</label><div class="v">Informatique et Technologie</div></div>
+    <div><label>Niveau</label><div class="v">L1</div></div>
+    <div><label>Semestre</label><div class="v">S1</div></div>
+    <div><label>Année universitaire</label><div class="v">2025–2026</div></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h3><span class="ic">✔</span>Mes résultats</h3>
+      <ul class="mini">
+        <li><span>Anglais</span><span><span class="n">12.00 &nbsp;</span><span class="badge v"><i class="dot"></i>V</span></span></li>
+        <li><span>Algorithmique</span><span><span class="n">14.50 &nbsp;</span><span class="badge v"><i class="dot"></i>V</span></span></li>
+        <li><span>Mathématiques</span><span><span class="n">9.00 &nbsp;</span><span class="badge nv"><i class="dot"></i>NV</span></span></li>
+      </ul>
+      <a href="#derniers-resultats" style="text-decoration:none;margin-top:auto"><button class="btn primary block" type="button">Voir mes résultats</button></a>
+    </article>
+
+    <article class="card">
+      <h3><span class="ic">🎓</span>Mon parcours académique</h3>
+      <div class="row"><span>Mention</span><b>Informatique et Technologie</b></div>
+      <div class="row"><span>Niveau · Semestre</span><b>L1 · S1</b></div>
+      <div class="row"><span>Progression du semestre</span><b>5 / 6 matières validées</b></div>
+      <div class="bar" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"><i style="width:83%"></i></div>
+      <a href="#infos" style="text-decoration:none;margin-top:auto"><button class="btn primary block" type="button">Voir mon parcours</button></a>
+    </article>
+
+    <article class="card" id="annonces">
+      <h3><span class="ic">🔔</span>Informations et annonces</h3>
+      <div>
+        <div class="ann"><span class="tag b">Résultats</span><div>Publication des résultats du S1<small>05 déc. 2026</small></div></div>
+        <div class="ann"><span class="tag">Rattrapage</span><div>Inscription à la session de rattrapage<small>Jusqu’au 15 déc. 2026</small></div></div>
+        <div class="ann"><span class="tag b">Scolarité</span><div>Dépôt des réclamations de notes<small>Service de scolarité</small></div></div>
+      </div>
+      <button class="btn primary block" type="button">Voir les annonces</button>
+    </article>
+  </section>
+
+  <section class="card" id="derniers-resultats">
+    <div class="panel-h"><h3>Derniers résultats</h3><span>Informatique et Technologie · L1 · S1</span></div>
+    <div class="alert">5 matières validées sur 6 pour le semestre S1.</div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Matière</th><th>Note /20</th><th>Statut</th><th>Session</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Anglais</td><td class="g">12.00</td><td><span class="badge v"><i class="dot"></i>V</span></td><td>Normale</td></tr>
+          <tr><td class="m">Algorithmique</td><td class="g">14.50</td><td><span class="badge v"><i class="dot"></i>V</span></td><td>Normale</td></tr>
+          <tr><td class="m">Architecture des ordinateurs</td><td class="g">11.00</td><td><span class="badge v"><i class="dot"></i>V</span></td><td>Normale</td></tr>
+          <tr><td class="m">Bases de données</td><td class="g">13.50</td><td><span class="badge v"><i class="dot"></i>V</span></td><td>Normale</td></tr>
+          <tr><td class="m">Communication</td><td class="g">15.00</td><td><span class="badge v"><i class="dot"></i>V</span></td><td>Normale</td></tr>
+          <tr><td class="m">Mathématiques</td><td class="g">9.00</td><td><span class="badge nv"><i class="dot"></i>NV</span></td><td>Normale</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>Vous ne pouvez consulter que vos propres résultats.</footer>
+</body>
+</html>
