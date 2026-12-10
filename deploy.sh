@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-CATALINA_HOME=/home/fiaro-iarilanja/.local/share/tomcat11/apache-tomcat-11.0.29
+CATALINA_HOME=/home/heriniaina/Documents/Applications/apache-tomcat-9.0.122
 APP=Score-Calculator
 OUT=build/$APP
 
