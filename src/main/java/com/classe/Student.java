@@ -3,20 +3,20 @@ package com.classe;
 public class Student extends Personne
 {
 	private String mention;
-	private int niveau;
+	private String niveau;
 	
 	public Student()
 	{
 		super();
 	}
 
-    public Student (int id, String name, String password, String mail, String mention, int niveau) {
+    public Student (int id, String name, String password, String mail, String mention, String niveau) {
         super (id, name, password, mail);
         this.mention = mention;
         this.niveau = niveau;
     }
 	
-	public void setNiveau(int niveau)
+	public void setNiveau(String niveau)
 	{
 		this.niveau = niveau;
 	}
@@ -26,7 +26,7 @@ public class Student extends Personne
 		this.mention = mention;
 	}
 	
-	public int getNiveau()
+	public String getNiveau()
 	{
 		return this.niveau;
 	}

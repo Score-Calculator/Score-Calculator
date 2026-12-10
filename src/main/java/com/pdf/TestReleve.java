@@ -7,10 +7,11 @@ import java.util.List;
 import com.classe.Student;
 import com.model.Note;
 
-public class TestReleve {
-    public static void main(String[] args) throws Exception {
-        Student s = new Student(1025, "Étudiant Exemple", "", "test@example.com",
-                "Informatique", 2);
+public class TestReleve 
+{
+    public static void main(String[] args) throws Exception 
+    {
+        Student s = new Student(1025, "Étudiant Exemple", "", "test@example.com", "Informatique", "L2");
         List<Note> notes = List.of(
                 new Note(1025, "Programmation", 3, 15),
                 new Note(1025, "Probabilités", 3, 13),
