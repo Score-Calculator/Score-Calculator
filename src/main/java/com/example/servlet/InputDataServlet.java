@@ -2,6 +2,7 @@ package com.example.servlet;
 
 import java.io.IOException;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,5 +21,6 @@ public class InputDataServlet extends HttpServlet {
     req.setAttribute("mention", mention);
     req.setAttribute("semester", semester);
     req.setAttribute("niveau", niveau);
+    req.getRequestDispatcher("/WEB-INF/views/professor.jsp").forward(req, res);
   }
 }
