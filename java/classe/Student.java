@@ -1,16 +1,28 @@
 package classe;
 
-public class Student extends Personne
+//Anjaran Jonathan
+public class Student
 {
-	private String mention;
-	private int niveau;
+	private int id;
+	private String nom, mail, mention, niveau;
 	
-	public Student()
+	public Student() {}
+	
+	public Student(int id, String name, String mail, String niveau, String mention)
 	{
-		super();
+		this.createStudent(id, name, mail, niveau, mention);
 	}
 	
-	public void setNiveau(int niveau)
+	public void createStudent(int id, String name, String mail, String niveau, String mention)
+	{
+		this.id = id;
+		this.nom = name;
+		this.setNiveau(niveau);
+		this.setMention(mention);
+		this.mail = mail;
+	}
+	
+	public void setNiveau(String niveau)
 	{
 		this.niveau = niveau;
 	}
@@ -20,7 +32,7 @@ public class Student extends Personne
 		this.mention = mention;
 	}
 	
-	public int getNiveau()
+	public String getNiveau()
 	{
 		return this.niveau;
 	}
@@ -28,5 +40,20 @@ public class Student extends Personne
 	public String getMention()
 	{
 		return this.mention;
+	}
+	
+	public String getNom()
+	{
+		return this.nom;
+	}
+
+	public int getId()
+	{
+		return this.id;
+	}
+	
+	public String getMail()
+	{
+		return this.mail;
 	}
 }

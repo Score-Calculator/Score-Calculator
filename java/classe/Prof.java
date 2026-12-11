@@ -1,14 +1,35 @@
 package classe;
 
+//Anjaran Jonathan
 import java.util.ArrayList;
 
-public class Prof extends Personne
+public class Prof
 {
+	private int id;
+	private String nom, mail;
 	private ArrayList<String> listeMentions;
 	
 	public Prof()
 	{
+		this.init();
+	}
+	
+	public Prof(int id, String nom, String mail)
+	{
+		this.create(id, nom, mail);
+		this.init();
+	}
+	
+	public void init()
+	{
 		this.listeMentions = new ArrayList<>();
+	}
+	
+	public void createProf(int id, String nom, String mail)
+	{
+		this.id = id;
+		this.nom = nom;
+		this.mail = mail;
 	}
 	
 	public void setListeMentions(ArrayList<String> liste)
@@ -20,4 +41,5 @@ public class Prof extends Personne
 	{
 		return this.listeMentions;
 	}
+	
 }
