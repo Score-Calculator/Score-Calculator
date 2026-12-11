@@ -1,0 +1,12 @@
+<context-param>
+    <param-name>dbUrl</param-name>
+    <param-value>jdbc:mysql://localhost:3306/Main</param-value>
+</context-param>
+<context-param>
+    <param-name>dbUser</param-name>
+    <param-value>root</param-value>
+</context-param>
+<context-param>
+    <param-name>dbPassword</param-name>
+    <param-value>changeMe</param-value>
+</context-param>
