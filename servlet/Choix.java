@@ -33,9 +33,6 @@ public class Choix extends HttpServlet {
 	private static final String UTILISATEUR = "root";
 	private static final String MOT_DE_PASSE = "changeMe";
 
-	// Professeur de test, en attendant le login (2 = Rasoa Marie)
-	private static final int PROF_ID = 2;
-
 	/* Bientot changer l'utilisation des variables statiques en l'utilisation de base de donnee*/
 	
 	@Override
@@ -57,24 +54,46 @@ public class Choix extends HttpServlet {
 
 
 
-		// Test de variable
-		Prof prof = new Prof();
-		prof.setName("Rakoto Stella");
-		prof.setListeMentions(new ArrayList<>(List.of(
-				"MISA", "Physique", "Gestion", "Droit")));
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver"); //Charger le pilote
 
-		// LinkedHashMap garde l'ordre d'ajout : titre -> options de la liste
-		Map<String, List<String>> listes = new LinkedHashMap<>();
-		listes.put("Mention", prof.getListeMentions());
-		listes.put("Niveau", List.of("L1", "L2", "L3"));
-		listes.put("Semestre du bulletin", List.of("S1", "S2", "S3", "S4", "S5", "S6"));
-		listes.put("Matière", List.of("Anglais", "Programmation", "Mathématiques", "Réseau"));
+			//Ouvrir la connexion
+			try (Connection connexion = DriverManager.getConnection(URL, UTILISATEUR, MOT_DE_PASSE)) {
 
-		request.setAttribute("prof", prof);
-		request.setAttribute("listes", listes);
+				int id = prof.getId();
+
+				prof.setListeMentions(lire(connexion, id, "SELECT DISTINCT mention FROM enseignement WHERE prof_id = ? ORDER BY mention"));
+				List<String> niveaux = lire(connexion, id, "SELECT DISTINCT niveau FROM enseignement WHERE prof_id = ? ORDER BY niveau");
+				List<String> matieres = lire(connexion, id, "SELECT DISTINCT matiere FROM enseignement WHERE prof_id = ? ORDER BY matiere");
+
+				Map<String, List<String>> listes = new LinkedHashMap<>();
+				listes.put("Mention", prof.getListeMentions());
+				listes.put("Niveau", niveaux);
+				listes.put("Semestre du bulletin", semestres(niveaux));
+				listes.put("Matière", matieres);
+
+				request.setAttribute("prof", prof);
+				request.setAttribute("listes", listes);
+			}
+		} catch (ClassNotFoundException e) {
+			throw new ServletException("Pilote MySQL absent de WEB-INF/lib", e);
+		} catch (SQLException e) {
+			throw new ServletException("Erreur avec la base de données", e);
+		}
+
 		request.getRequestDispatcher("boite_choix_test.jsp").forward(request, response);
 	}
 
+	// Exécute une requête et renvoie la première colonne sous forme de liste
+	/*
+		pour bientôt
+	*/
+
+	//Assortir les semestres pour chaque niveau
+	/*
+		pour bientôt
+	*/
+	
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException 
