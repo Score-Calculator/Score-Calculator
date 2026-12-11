@@ -8,6 +8,11 @@ public class StudentAccount extends Student
 	public StudentAccount(int id, String name, String mail, String niveau, String mention, String password)
 	{
 		super.createStudent(id, name, mail, niveau, mention);
+		this.setPassword(password);
+	}
+	
+	public void setPassword(String password)
+	{
 		this.password = password;
 	}
 	
