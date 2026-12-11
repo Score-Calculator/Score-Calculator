@@ -1,38 +1,16 @@
 package classe;
 
-public class Student extends Personne
+public class Student 
 {
-	private String mention;
-	private int niveau;
+	public int id;
+	public String password;
+	public String name;
+	public String mention;
+	public int niveau;
+	public String mail;
 	
 	public Student()
 	{
-		super();
-	}
-
-    public Student (int id, String name, String password, String mail, String mention, int niveau) {
-        super (id, name, password, mail);
-        this.mention = mention;
-        this.niveau = niveau;
-    }
-	
-	public void setNiveau(int niveau)
-	{
-		this.niveau = niveau;
-	}
-	
-	public void setMention(String mention)
-	{
-		this.mention = mention;
-	}
-	
-	public int getNiveau()
-	{
-		return this.niveau;
-	}
-	
-	public String getMention()
-	{
-		return this.mention;
+	 
 	}
 }
