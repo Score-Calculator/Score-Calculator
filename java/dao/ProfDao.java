@@ -5,7 +5,8 @@ import java.util.ArrayList;
 
 import classe.Student;
 
-public class ProfDao {
+public class ProfDao implements ProfDaoInterface
+{
 	/*public String login(String id, String password) throws SQLException
 	{
 		String sql = "SELECT name FROM prof WHERE id = ? AND password = ?";
@@ -32,9 +33,9 @@ public class ProfDao {
 	{
 		this.students = new ArrayList<>();
 		
-		String sql = "SELECT s.name, s.mail, s.niveau, n.value FROM note n JOIN student s ON s.id = n.student_id";
+		String sql = "SELECT s.name, s.mail, s.niveau, s.mention, n.value FROM note n JOIN student s ON s.id = n.student_id";
 		int id;
-		String niveau, semestre, mail, matiere;
+		String niveau, semestre, mail, matiere, mention;
 		
 		try
 		{
@@ -57,8 +58,9 @@ public class ProfDao {
 					name = rs.getString("name");
 					niveau = rs.getString("niveau");
 					mail = rs.getString("mail");
+					mention = rs.getString("mention");
 					
-					stud.createStudent(id, name, mail, niveau);
+					stud.createStudent(id, name, mail, niveau, mention);
 					
 					students.add(stud);
 				}
@@ -66,7 +68,6 @@ public class ProfDao {
 		}
 	}
 	
-		
 	public ArrayList<Student> loadStudents()
 	{
 		return this.students;
