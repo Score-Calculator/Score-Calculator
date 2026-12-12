@@ -49,7 +49,7 @@ public class ProfessorServlet extends HttpServlet {
         }
 
         String sql = "INSERT INTO note (student_id, matiere, semester, value) VALUES (?, ?, ?, ?) "
-                   + "ON DUPLICATE KEY UPDATE value = VALUES(value)";
+                   + "ON CONFLICT (student_id, matiere, semester) DO UPDATE SET value = EXCLUDED.value";
         int enregistrees = 0;
 
         try (Connection con = DBUtil.getConnection();
