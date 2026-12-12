@@ -16,7 +16,7 @@ public class Prof
 	
 	public Prof(int id, String nom, String mail)
 	{
-		this.create(id, nom, mail);
+		this.createProf(id, nom, mail);
 		this.init();
 	}
 	
@@ -42,4 +42,33 @@ public class Prof
 		return this.listeMentions;
 	}
 	
+	public void setId(int id)
+	{
+		this.id = id;
+	}
+	
+	public int getId()
+	{
+		return this.id;
+	}
+	
+	public void setNom(String nom)
+	{
+		this.nom = nom;
+	}
+	
+	public String getNom()
+	{
+		return this.nom;
+	}
+	
+	public void setMail(String mail)
+	{
+		this.mail = mail;
+	}
+	
+	public String getMail()
+	{
+		return this.mail;
+	}
 }
