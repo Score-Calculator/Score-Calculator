@@ -24,15 +24,15 @@ public class Student
     {
         return name;
     }
-    public getMail()
+    public String getMail()
     {
         return mail;
     }
-    public getvalue()
+    public String getvalue()
     {
         return value;
     }
-    public setValue(String value)
+    public void setValue(String value)
     {
         this.value = value == null ? "" : value;
     }
@@ -43,7 +43,7 @@ public class Student
     public boolean isValide()
     {
         try{
-            return hasValue() && new BigDecimal(value.trim().replace(',','.')).compareTo(Bigdecimal.TEN) >= 0;
+            return hasValue() && new BigDecimal(value.trim().replace(',','.')).compareTo(BigDecimal.TEN) >= 0;
         } catch (NumberFormatException e)
         {
             return false;

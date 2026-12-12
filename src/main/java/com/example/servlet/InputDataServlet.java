@@ -3,6 +3,7 @@ package com.example.servlet;
 import java.io.IOException;
 
 import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class InputDataServlet extends HttpServlet {
   @Override
   public void doGet(HttpServletRequest req, HttpServletResponse res)
-      throws IOException {
+      throws IOException, ServletException {
     String subject = req.getParameter("matieres");
     String mention = req.getParameter("mentions");
     String semester = req.getParameter("semestre");

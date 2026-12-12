@@ -1,12 +1,20 @@
-<context-param>
-    <param-name>dbUrl</param-name>
-    <param-value>jdbc:mysql://localhost:3306/Main</param-value>
-</context-param>
-<context-param>
-    <param-name>dbUser</param-name>
-    <param-value>root</param-value>
-</context-param>
-<context-param>
-    <param-name>dbPassword</param-name>
-    <param-value>changeMe</param-value>
-</context-param>
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <context-param>
+        <param-name>dbURL</param-name>
+        <param-value>jdbc:mysql://localhost:3306/Main</param-value>
+    </context-param>
+    <context-param>
+        <param-name>dbUser</param-name>
+        <param-value>scoreapp</param-value>
+    </context-param>
+    <context-param>
+        <param-name>dbPassword</param-name>
+        <param-value>changeMe</param-value>
+    </context-param>
+</web-app>
