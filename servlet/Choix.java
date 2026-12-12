@@ -85,9 +85,20 @@ public class Choix extends HttpServlet {
 	}
 
 	// Exécute une requête et renvoie la première colonne sous forme de liste
-	/*
-		pour bientôt
-	*/
+	private ArrayList<String> lire(Connection connexion, int profId, String sql) throws SQLException {
+		ArrayList<String> resultats = new ArrayList<>();
+
+		try (PreparedStatement requete = connexion.prepareStatement(sql)) {
+			requete.setInt(1, profId);
+
+			try (ResultSet lignes = requete.executeQuery()) {
+				while (lignes.next()) {
+					resultats.add(lignes.getString(1));
+				}
+			}
+		}
+		return resultats;
+	}
 
 	//Assortir les semestres pour chaque niveau
 	/*
