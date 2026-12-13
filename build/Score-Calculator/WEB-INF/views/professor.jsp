@@ -21,7 +21,7 @@
   String selectedSemester = (String) request.getAttribute("semester");
   String selectedMatiere = (String) request.getAttribute("subject");
 %>
-
+<!DOCTYPE html>
 <html>
   <head>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/professor.css">
@@ -42,7 +42,6 @@
       </section>
     </header>
     <main>
-      <form action="data">
       <section class="dropdowns">
         <div class="dropdown">
           <label for="mentions">Mention</label>
@@ -77,8 +76,6 @@
           </select>
         </div>
       </section>
-        <input type="submit" value="Save">
-      </form>
     </main>
   </body>
 </html>
