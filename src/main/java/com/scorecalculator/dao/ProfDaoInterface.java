@@ -3,7 +3,7 @@ package com.scorecalculator.dao;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import classe.Student;
+import com.scorecalculator.model.Student;
 
 public interface ProfDaoInterface
 {

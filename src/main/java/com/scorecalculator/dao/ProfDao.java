@@ -13,7 +13,7 @@ import java.util.Map;
 import java.sql.*;
 import java.util.ArrayList;
 
-import classe.Student;
+import com.scorecalculator.model.Student;
 
 public class ProfDao {
 
