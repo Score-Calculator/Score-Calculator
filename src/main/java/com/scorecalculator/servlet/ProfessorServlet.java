@@ -6,7 +6,8 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Map;
 
-import com.scorecalculator.util.DBUtil;
+import com.scorecalculator.dao.ReferenceDao;
+import com.scorecalculator.db.Database;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -22,7 +23,16 @@ public class ProfessorServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Transfère la requête vers le fichier JSP protégé dans WEB-INF
+        ReferenceDao dao = new ReferenceDao();
+
+        try {
+            request.setAttribute("mentions", dao.findMentions());
+            request.setAttribute("niveaux", dao.findNiveaux());
+            request.setAttribute("matieres", dao.findMatieres());
+        } catch (SQLException e) {
+            throw new ServletException("Unable to load reference data from the database", e);
+        }
+
         request.getRequestDispatcher("/WEB-INF/views/professor.jsp").forward(request, response);
     }
 
@@ -52,7 +62,7 @@ public class ProfessorServlet extends HttpServlet {
                    + "ON DUPLICATE KEY UPDATE value = VALUES(value)";
         int enregistrees = 0;
 
-        try (Connection con = DBUtil.getConnection();
+        try (Connection con = Database.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             // Chaque note arrive dans un champ nommé note_<id de l'étudiant>
