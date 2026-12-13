@@ -52,4 +52,80 @@ public class ProfOptionDao
 
     return etudiants;      	  
     }
+
+    public List<String> list_mentions()
+    {
+        List<String> mentions= new ArrayList<>();
+        String sql="SELECT nom FROM mention";
+
+
+    try (PreparedStatement ps = connection.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) 
+    {
+
+        while (rs.next()) 
+        {
+            mentions.add(rs.getString("nom"));
+        }
+    }
+    return mentions;
+
+    }
+
+    public List<String> list_niveaux()
+    {
+        List<String> niveaux= new ArrayList<>();
+        String sql="SELECT nom FROM niveau ";
+
+
+    try (PreparedStatement ps = connection.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) 
+    {
+
+        while (rs.next()) 
+        {
+            niveaux.add(rs.getString("nom"));
+        }
+    }
+    return niveaux ;
+
+    }
+
+    public List<String> list_matieres()
+    {
+        List<String> matieres= new ArrayList<>();
+        String sql="SELECT nom FROM matiere ";
+
+
+    try (PreparedStatement ps = connection.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) 
+    {
+
+        while (rs.next()) 
+        {
+            matieres.add(rs.getString("nom"));
+        }
+    }
+    return matieres;
+
+    }
+
+    public List<String> list_semestres()
+    {
+        List<String> semestres= new ArrayList<>();
+        String sql="SELECT DISTINCT semestre FROM note";
+
+
+    try (PreparedStatement ps = connection.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) 
+    {
+
+        while (rs.next()) 
+        {
+            semestres.add(rs.getString("nom"));
+        }
+    }
+    return semestres ;
+
+    }
 }

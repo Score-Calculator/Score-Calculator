@@ -82,6 +82,26 @@ public class Choix extends HttpServlet {
 		doGet(request, response);
       
 	  //récupération des choix du prof,puis retour des listes d'étudiants avec notes selon le choix dans le BDD 
+	    String mention=request.getParameter("mention");
+		String niveau=request.getParameter("niveau");
+		String semestre=request.getParameter("semestre");
+		String matiere=request.getParameter("matière ");
+
+        //adapter la classe DBConnection selon la classe qui s'occupe de la connexion au BDD
+		try (Connection connection = DBConnection.getConnection()) 
+		{
+
+   		 	ProfOptionDao donne = new ProfOptionDao(connection);
+			List<Student> etudiants= donne.list_etudiant(mention, niveau, semestre, matiere);
+			request.setAttribute("etudiants",etudiants);
+			request.getRequestDispatcher("//chemin du jsp pour afficher la liste des étudiants ").forward(request,response);
+
+
+		}
+		catch (SQLException e) 
+		{
+    		throw new ServletException( "Erreur lors de la récupération des étudiants", e);
+		}
 
 	}
 }
