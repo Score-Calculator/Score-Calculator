@@ -100,10 +100,21 @@ public class Choix extends HttpServlet {
 		return resultats;
 	}
 
-	//Assortir les semestres pour chaque niveau
-	/*
-		pour bientôt
-	*/
+	//Assortir les semestres pour chaque niveau (ex: L1 = {S1, S2); L2 = {S3,S4}; etc)
+	private List<String> semestres(List<String> niveaux) {
+		List<String> tous = List.of("L1", "L2", "L3", "M1", "M2");
+		List<String> resultats = new ArrayList<>();
+
+		for (String niveau : niveaux) {
+			int rang = tous.indexOf(niveau);
+			if (rang >= 0) {
+				resultats.add("S" + (2 * rang + 1));
+				resultats.add("S" + (2 * rang + 2));
+			}
+		}
+		return resultats;
+	}
+
 	
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
