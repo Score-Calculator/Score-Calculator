@@ -1,4 +1,4 @@
-package dao;
+package com.scorecalculator.dao;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
