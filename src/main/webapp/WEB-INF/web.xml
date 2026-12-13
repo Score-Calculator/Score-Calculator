@@ -11,7 +11,7 @@
     </context-param>
     <context-param>
         <param-name>dbUser</param-name>
-        <param-value>root</param-value>
+        <param-value>scoreapp</param-value>
     </context-param>
     <context-param>
         <param-name>dbPassword</param-name>
