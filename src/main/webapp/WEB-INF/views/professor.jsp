@@ -5,11 +5,7 @@
     if (value == null) {
       return "";
     }
-    return value
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace("\"", "&quot;");
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
   }
 %>
 <%
@@ -51,10 +47,7 @@
       </section>
     </header>
     <main>
-      <h1>Saisie des notes d'examen</h1>
-      <p>Choisissez la mention, le niveau, le semestre et la matière.</p>
-
-      <form method="get" action="${pageContext.request.contextPath}/professor">
+    <form method="get" action="${pageContext.request.contextPath}/professor">
         <section class="dropdowns">
           <div class="dropdown">
             <label for="mentions">Mention</label>
@@ -93,13 +86,10 @@
       </form>
 
       <% if (students == null) { %>
-        <p>Choisissez une sélection puis cliquez sur « Afficher » pour voir les étudiants.</p>
       <% } else { %>
 
       <section class="students">
         <h2><%= escapeHtml(selectedMatiere) %> · <%= escapeHtml(selectedMention) %> · <%= escapeHtml(selectedNiveau) %> · S<%= escapeHtml(selectedSemester) %></h2>
-        <span><%= students.size() %> étudiant<%= students.size() > 1 ? "s" : "" %></span>
-
         <% if (bannerText != null) { %>
           <div role="status" class="message message-<%= escapeHtml(bannerKind) %>"><%= escapeHtml(bannerText) %></div>
         <% } %>
@@ -139,7 +129,6 @@
           </table>
 
           <div class="table-footer">
-            <span><%= entered %> note<%= entered > 1 ? "s" : "" %> saisie<%= entered > 1 ? "s" : "" %> sur <%= students.size() %></span>
             <button type="submit">Save</button>
           </div>
         </form>
