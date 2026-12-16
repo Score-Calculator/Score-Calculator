@@ -1,5 +1,8 @@
 package com.calculator.dao.jdbc;
 
+import com.calculator.dao.DaoException;
+import com.calculator.dao.Database;
+import com.calculator.dao.StudentDao;
 import com.calculator.model.Student;
 
 import java.sql.*;
@@ -13,7 +16,7 @@ public class StudentDaoJdbc implements StudentDao{
     @Override
     public Optional<Student> findById(String id) {
         try (Connection c = Database.getConnection();
-            PreparedStatement ps = c.prepareStatement(FIND_BY_ID);){
+             PreparedStatement ps = c.prepareStatement(FIND_BY_ID);){
             ps.setString(1,id);
             try (ResultSet rs=ps.executeQuery()){
                 return rs.next() ? Optional.of(map(rs)) : Optional.empty();

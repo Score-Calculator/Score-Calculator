@@ -1,7 +1,7 @@
 package com.calculator.controller;
 
 import com.calculator.dao.StudentDao;
-import com.calculator.dao.StudentDaoJdbc;
+import com.calculator.dao.jdbc.StudentDaoJdbc;
 import com.calculator.model.Student;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.Optional;
 
 @WebServlet("/student")
 public class StudentServlet extends HttpServlet {
