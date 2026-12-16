@@ -32,7 +32,7 @@ public class StudentDaoJdbc implements StudentDao{
                 return rs.next() ? Optional.of(map(rs)) : Optional.empty();
             }
         } catch (SQLException e){
-            throw new DaoException("findById failed: ", e);
+            throw new DaoException("findByName failed: ", e);
         }
     }
 
@@ -45,7 +45,7 @@ public class StudentDaoJdbc implements StudentDao{
                 return rs.next() ? Optional.of(map(rs)) : Optional.empty();
             }
         } catch (SQLException e){
-            throw new DaoException("findById failed: ", e);
+            throw new DaoException("findByMail failed: ", e);
         }
     }
 
