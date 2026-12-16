@@ -6,13 +6,15 @@ public class Student {
     private String email;
     private String mention;
     private String niveau;
+    private String password;
 
-    public Student(String id, String name,String email, String mention, String niveau) {
+    public Student(String id, String name,String email, String mention, String niveau, String password) {
         this.id=id;
         this.name=name;
         this.email=email;
         this.mention=mention;
         this.niveau=niveau;
+        this.password=password;
     }
 
     public String getId(){return id;}
@@ -20,4 +22,4 @@ public class Student {
     public String getEmail(){return email;}
     public String getMention(){return mention;}
     public String getNiveau(){return niveau;}
-}
+    public String getPassword(){return password;}
