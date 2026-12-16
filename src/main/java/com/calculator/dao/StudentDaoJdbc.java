@@ -25,12 +25,28 @@ public class StudentDaoJdbc implements StudentDao{
 
     @Override
     public Optional<Student> findByName(String name) {
-        return Optional.empty();
+        try (Connection c = Database.getConnection();
+             PreparedStatement ps = c.prepareStatement(FIND_BY_NAME);){
+            ps.setString(1,name);
+            try (ResultSet rs=ps.executeQuery()){
+                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            }
+        } catch (SQLException e){
+            throw new DaoException("findById failed: ", e);
+        }
     }
 
     @Override
     public Optional<Student> findByMail(String mail) {
-        return Optional.empty();
+        try (Connection c = Database.getConnection();
+             PreparedStatement ps = c.prepareStatement(FIND_BY_MAIL);){
+            ps.setString(1,mail);
+            try (ResultSet rs=ps.executeQuery()){
+                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            }
+        } catch (SQLException e){
+            throw new DaoException("findById failed: ", e);
+        }
     }
 
     private Student map(ResultSet rs) throws SQLException {
