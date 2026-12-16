@@ -3,9 +3,9 @@ package com.calculator.dao;
 import java.sql.*;
 
 public class Database {
-    private String url = "jdbc:mysql://localhost:3306/Main";
-    private String username = "scoreapp";
-    private String password = "changeMe";
+    private static final String url = "jdbc:mysql://localhost:3306/Main";
+    private static final String username = "scoreapp";
+    private static final String password = "changeMe";
 
     static {
         try {
@@ -15,7 +15,7 @@ public class Database {
         }
     }
 
-    public Connection getConnection()
+    public static Connection getConnection()
         throws SQLException {
         return DriverManager.getConnection(url,username,password);
     }

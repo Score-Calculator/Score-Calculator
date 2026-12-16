@@ -7,5 +7,5 @@ import java.util.Optional;
 public interface StudentDao {
     public Optional<Student> findById(String id);
     public Optional<Student> findByName(String name);
-    public Optional<Student> findByEmail(String email);
+    public Optional<Student> findByMail(String mail);
 }
