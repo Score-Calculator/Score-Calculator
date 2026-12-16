@@ -15,6 +15,8 @@ public class Database {
         }
     }
 
+    public Database(){}
+
     public static Connection getConnection()
         throws SQLException {
         return DriverManager.getConnection(url,username,password);

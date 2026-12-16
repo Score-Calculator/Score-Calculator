@@ -5,6 +5,8 @@
     <title>Score-Calculator</title>
 </head>
 <body>
-
+    <%
+        response.sendRedirect("student");
+    %>
 </body>
 </html>

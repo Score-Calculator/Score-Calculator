@@ -6,9 +6,9 @@ import java.sql.*;
 import java.util.Optional;
 
 public class StudentDaoJdbc implements StudentDao{
-    private final String FIND_BY_ID="SELECT id, name, mention, niveau, mail WHERE id=?";
-    private final String FIND_BY_NAME="SELECT id, name, mention, niveau, mail WHERE name=?";
-    private final String FIND_BY_MAIL="SELECT id, name, mention, niveau, mail WHERE mail=?";
+    private static final String FIND_BY_ID="SELECT id, name, mention, niveau, mail FROM student WHERE id=?";
+    private static final String FIND_BY_NAME="SELECT id, name, mention, niveau, mail FROM student WHERE name=?";
+    private static final String FIND_BY_MAIL="SELECT id, name, mention, niveau, mail FROM student WHERE mail=?";
 
     @Override
     public Optional<Student> findById(String id) {
