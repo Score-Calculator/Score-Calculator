@@ -67,7 +67,7 @@ public class StudentDaoJdbc implements StudentDao {
 
 	// Jonathan
 	@Override
-	public List<Student> findWithNotes(Connection conn, String niveau)
+	public List<Student> findWithNotes(String niveau)
 	{
 		String sql = "SELECT e.id, e.nom, e.prenom, e.niveau, "
 				+ "n.probabilite, n.programmation, n.reseau, n.admin_sys "
@@ -77,7 +77,8 @@ public class StudentDaoJdbc implements StudentDao {
 				+ "ORDER BY e.niveau, e.nom, e.prenom";
 		List<Student> result = new ArrayList<>();
 
-		try (PreparedStatement ps = conn.prepareStatement(sql))
+		try (Connection conn = Database.getConnection();
+			PreparedStatement ps = conn.prepareStatement(sql))
 		{
 			ps.setObject(1, niveau);
 			ps.setObject(2, niveau);
@@ -101,5 +102,26 @@ public class StudentDaoJdbc implements StudentDao {
 			throw new DaoException("Erreur lecture étudiants+notes", ex);
 		}
 		return result;
+	}
+
+	// Jonathan
+	@Override
+	public List<String> findDistinctNiveaux()
+	{
+		String sql = "SELECT DISTINCT niveau FROM etudiant ORDER BY niveau";
+		List<String> niveaux = new ArrayList<>();
+
+		try (Connection conn = Database.getConnection();
+			PreparedStatement ps = conn.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery())
+		{
+			while (rs.next())
+			{
+				niveaux.add(rs.getString("niveau"));
+			}
+		} catch (SQLException ex) {
+			throw new DaoException("Erreur lecture niveaux", ex);
+		}
+		return niveaux;
 	}
 }

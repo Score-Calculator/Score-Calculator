@@ -1,6 +1,7 @@
 package com.calculator.model;
 
-public class Student extends Person {
+public class Student extends Person
+{
     private Notes notes;
     
     public Student(String id, String name,String email, String mention, String niveau)
