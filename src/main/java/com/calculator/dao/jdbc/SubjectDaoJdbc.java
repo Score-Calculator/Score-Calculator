@@ -3,6 +3,7 @@ package com.calculator.dao.jdbc;
 import com.calculator.dao.DaoException;
 import com.calculator.dao.Database;
 import com.calculator.dao.SubjectDao;
+import com.calculator.model.Subject;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,7 +12,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 public class SubjectDaoJdbc implements SubjectDao {
-    private static final String FIND_BY_NAME="SELECT matiere FROM matiere WHERE matiere=?";
+    private static final String FIND_BY_NAME="SELECT matiere FROM matiere WHERE name=?";
 
     @Override
     public Optional<Subject> findByName(String name){
