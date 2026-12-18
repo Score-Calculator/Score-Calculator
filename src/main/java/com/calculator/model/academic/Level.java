@@ -13,9 +13,15 @@ public class Level {
         this.rank = rank;
     }
 
-    public Long getId() { return id; }
-    public String getCode() { return code; }
-    public Integer getRank() { return rank; }
+    public Long getId() {
+        return id;
+    }
+    public String getCode() {
+        return code;
+    }
+    public Integer getRank() {
+        return rank;
+    }
 
     @Override
     public String toString() {
