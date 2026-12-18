@@ -127,7 +127,7 @@ score-calculator/
     │   ├── resources/
     │   │   ├── application.properties
     │   │   └── db.properties.example        (db.properties est ignoré par git)
-    │   ├── java/mg/scorecalculator/
+    │   ├── java/com/scorecalculator/
     │   │   ├── bootstrap/                   [A]
     │   │   │   ├── AppBootstrap.java        (le seul @WebListener)
     │   │   │   ├── DaoRegistry.java
