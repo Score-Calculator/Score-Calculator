@@ -48,7 +48,7 @@ public class loginServlet extends HttpServlet {
         if (pLogin.id == null || pLogin.password == null)
             return "loginEmpty";
 
-        String IDsPassword = Research(pLogin.id);
+        String IDsPassword = findById(pLogin.id).getPassword();
             /* fonction mirecherche anle ID any am database a,teteziny tsirairay, de raha hitany de retourner password
                 fa raha tsy hitany de retourner "IDnotFound" */
 

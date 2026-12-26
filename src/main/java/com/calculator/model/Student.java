@@ -23,3 +23,4 @@ public class Student {
     public String getMention(){return mention;}
     public String getNiveau(){return niveau;}
     public String getPassword(){return password;}
+}

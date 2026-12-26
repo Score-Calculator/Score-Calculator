@@ -55,7 +55,8 @@ public class StudentDaoJdbc implements StudentDao{
         String email = rs.getString("mail");
         String mention = rs.getString("mention");
         String niveau = rs.getString("niveau");
+        String password = rs.getString("password");
 
-        return new Student(id, name, email, mention, niveau);
+        return new Student(id, name, email, mention, niveau, password);
     }
 }
