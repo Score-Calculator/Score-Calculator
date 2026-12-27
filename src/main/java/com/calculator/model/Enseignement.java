@@ -72,4 +72,22 @@ public class Enseignement {
     public void addToSubjects(String subject){
         subjects.add(subject);
     }
+
+    @Override
+    public String toString(){
+        StringBuilder sb = new StringBuilder("Prof_id: ").append(professorId);
+        sb.append("\n").append("Mentions: ");
+        for(String s: mentions){
+            sb.append(s).append(", ");
+        }
+        sb.append("\n").append("Niveaux: ");
+        for(String s: niveaux){
+            sb.append(s).append(", ");
+        }
+        sb.append("\n").append("Subjects: ");
+        for(String s: subjects){
+            sb.append(s).append(", ");
+        }
+        return sb.toString().strip();
+    }
 }

@@ -12,7 +12,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 public class EnseignementDaoJdbc implements EnseignementDao {
-    private String GET_ENSEIGNEMENT_OF = "SELECT prof_id, mention, niveau, matiere FROM class WHERE prof_id=?";
+    private final String GET_ENSEIGNEMENT_OF = "SELECT prof_id, mention, niveau, matiere FROM class WHERE prof_id=?";
 
     @Override
     public Optional<Enseignement> getEnseignementOf(String professorId) {

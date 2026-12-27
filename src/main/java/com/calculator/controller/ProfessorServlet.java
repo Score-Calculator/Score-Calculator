@@ -1,6 +1,8 @@
 package com.calculator.controller;
 
+import com.calculator.dao.EnseignementDao;
 import com.calculator.dao.ProfessorDao;
+import com.calculator.model.Enseignement;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -9,17 +11,20 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-import com.calculator.dao.ProfessorDao;
-import com.calculator.dao.jdbc.ProfessorDaoJdbc;
+import com.calculator.dao.EnseignementDao;
+import com.calculator.dao.jdbc.EnseignementDaoJdbc;
+import com.calculator.model.Enseignement;
 
 @WebServlet("/professor")
 public class ProfessorServlet extends HttpServlet {
 
-    public ProfessorDao profDao = new ProfessorDaoJdbc();
+    public EnseignementDao enseignementDao = new EnseignementDaoJdbc();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
+        Enseignement es = enseignementDao.getEnseignementOf("1").get();
+        System.out.println(es.toString());
         req.getRequestDispatcher("/WEB-INF/views/professor.jsp").forward(req,res);
     }
 }
