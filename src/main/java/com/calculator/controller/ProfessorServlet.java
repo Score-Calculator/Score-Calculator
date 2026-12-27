@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.List;
 
 import com.calculator.dao.EnseignementDao;
 import com.calculator.dao.jdbc.EnseignementDaoJdbc;
@@ -23,8 +24,8 @@ public class ProfessorServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
-        Enseignement es = enseignementDao.getEnseignementOf("1").get();
-        System.out.println(es.toString());
+        List<Enseignement> lEs = enseignementDao.getEnseignementOf("1").get();
+        System.out.println(lEs.get(0).toString());
         req.getRequestDispatcher("/WEB-INF/views/professor.jsp").forward(req,res);
     }
 }
