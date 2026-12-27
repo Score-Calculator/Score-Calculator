@@ -1,5 +1,6 @@
 package com.calculator.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Enseignement {
@@ -8,10 +9,17 @@ public class Enseignement {
     private List<String> niveaux;
     private List<String> subjects;
 
-    public Enseignement() {}
+    public Enseignement() {
+        mentions = new ArrayList<>();
+        niveaux = new ArrayList<>();
+        subjects = new ArrayList<>();
+    }
 
     public Enseignement(String professorId){
         this.professorId = professorId;
+        mentions = new ArrayList<>();
+        niveaux = new ArrayList<>();
+        subjects = new ArrayList<>();
     }
 
     public Enseignement(String professorId, List<String> mentions, List<String> niveaux, List<String> subjects){
@@ -35,6 +43,10 @@ public class Enseignement {
 
     public List<String> getSubjects(){
         return subjects;
+    }
+
+    public void setProfessorId(String professorId){
+        this.professorId = professorId;
     }
 
     public void setMentions(List<String> mentions){
