@@ -1,5 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.calculator.model.Enseignement" %>
+<%@ page import="java.util.stream.Collectors"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%!
   private static String escapeHtml(String value) {
@@ -14,13 +16,21 @@
   }
 %>
 <%
-  List<String> mentions = (List<String>) request.getAttribute("mentions");
-  List<String> niveaux = (List<String>) request.getAttribute("niveaux");
-  List<String> matieres = (List<String>) request.getAttribute("matieres");
-  String selectedMention = (String) request.getAttribute("mention");
-  String selectedNiveau = (String) request.getAttribute("niveau");
-  String selectedSemester = (String) request.getAttribute("semester");
-  String selectedMatiere = (String) request.getAttribute("subject");
+  List<Enseignement> enseignements = (List<Enseignement>) request.getAttribute("enseignements");
+  if (enseignements == null) enseignements = java.util.Collections.emptyList();
+  List<String> mentions = enseignements.stream().map(Enseignement::getMention).distinct().collect(Collectors.toList());
+  String selectedMention = request.getParameter("mention");
+  if (selectedMention == null || !mentions.contains(selectedMention)) selectedMention = mentions.isEmpty() ? "" : mentions.get(0);
+  final String mentionForNiveaux = selectedMention;
+  List<String> niveaux = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention())).flatMap(e -> e.getNiveau().stream()).distinct().collect(Collectors.toList());
+  String selectedNiveau = request.getParameter("niveau");
+  if (selectedNiveau == null || !niveaux.contains(selectedNiveau)) selectedNiveau = niveaux.isEmpty() ? "" : niveaux.get(0);
+  final String niveauForMatieres = selectedNiveau;
+  List<String> matieres = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention()) && e.getNiveau().contains(niveauForMatieres)).flatMap(e -> e.getSubject().stream()).distinct().collect(Collectors.toList());
+  String selectedMatiere = request.getParameter("matiere");
+  if (selectedMatiere == null || !matieres.contains(selectedMatiere)) selectedMatiere = matieres.isEmpty() ? "" : matieres.get(0);
+  String selectedSemester = request.getParameter("semestre");
+  if (selectedSemester == null) selectedSemester = "1";
 %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -52,18 +62,18 @@
         <div>
           <label for="f-mention">Mention</label>
           <select id="f-mention" name="mention">
-            <% if (mentions != null) { for (String mention : mentions) { %>
+            <% for (String mention : mentions) { %>
             <option value="<%= escapeHtml(mention) %>"<%= mention.equals(selectedMention) ? " selected" : "" %>><%= escapeHtml(mention) %></option>
-            <% } } %>
+            <% } %>
           </select>
         </div>
 
         <div>
           <label for="f-niveau">Niveau</label>
           <select id="f-niveau" name="niveau">
-            <% if (niveaux != null) { for (String niveau : niveaux) { %>
+            <% for (String niveau : niveaux) { %>
             <option value="<%= escapeHtml(niveau) %>"<%= niveau.equals(selectedNiveau) ? " selected" : "" %>><%= escapeHtml(niveau) %></option>
-            <% } } %>
+            <% } %>
           </select>
         </div>
 
@@ -79,13 +89,18 @@
         <div>
           <label for="f-matiere">Matière</label>
           <select id="f-matiere" name="matiere">
-            <% if (matieres != null) { for (String matiere : matieres) { %>
+            <% for (String matiere : matieres) { %>
             <option value="<%= escapeHtml(matiere) %>"<%= matiere.equals(selectedMatiere) ? " selected" : "" %>><%= escapeHtml(matiere) %></option>
-            <% } } %>
+            <% } %>
           </select>
         </div>
       </section>
 
+      <div id="assignment-data" hidden>
+        <% for (Enseignement e : enseignements) { for (String niveau : e.getNiveau()) { for (String matiere : e.getSubject()) { %>
+        <span data-mention="<%= escapeHtml(e.getMention()) %>" data-niveau="<%= escapeHtml(niveau) %>" data-matiere="<%= escapeHtml(matiere) %>"></span>
+        <% } } } %>
+      </div>
       <button type="submit">Afficher</button>
     </form>
 
@@ -169,6 +184,30 @@
       </form>
     </section>
   </main>
-
+  <script>
+    (() => {
+      const rows = [...document.querySelectorAll('#assignment-data span')].map(el => el.dataset);
+      const mention = document.getElementById('f-mention');
+      const niveau = document.getElementById('f-niveau');
+      const matiere = document.getElementById('f-matiere');
+      const fill = (select, values, preferred) => {
+        select.replaceChildren(...values.map(value => new Option(value, value)));
+        if (values.includes(preferred)) select.value = preferred;
+      };
+      const updateNiveaux = (wantedNiveau, wantedMatiere) => {
+        const filtered = rows.filter(r => r.mention === mention.value);
+        const niveaux = [...new Set(filtered.map(r => r.niveau))];
+        fill(niveau, niveaux, wantedNiveau);
+        updateMatieres(wantedMatiere);
+      };
+      const updateMatieres = wanted => {
+        const values = [...new Set(rows.filter(r => r.mention === mention.value && r.niveau === niveau.value).map(r => r.matiere))];
+        fill(matiere, values, wanted);
+      };
+      mention.addEventListener('change', () => updateNiveaux('', ''));
+      niveau.addEventListener('change', () => updateMatieres(''));
+      updateNiveaux(niveau.value, matiere.value);
+    })();
+  </script>
 </body>
 </html>
