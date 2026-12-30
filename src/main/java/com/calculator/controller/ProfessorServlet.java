@@ -26,17 +26,7 @@ public class ProfessorServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
         List<Enseignement> lEs = enseignementDao.getEnseignementOf("1");
-        List<String> mentions = new ArrayList<>();
-        List<String> niveaux = new ArrayList<>();
-        List<String> matieres = new ArrayList<>();
-        for(Enseignement e: lEs) {
-            mentions.add(e.getMention());
-            niveaux.add(e.getNiveau());
-            matieres.add(e.getSubject());
-        }
-        req.setAttribute("mentions", mentions);
-        req.setAttribute("niveaux", niveaux);
-        req.setAttribute("matieres", matieres);
+        req.setAttribute("enseignements", lEs);
         req.getRequestDispatcher("/WEB-INF/views/exam/score-entry.jsp").forward(req,res);
     }
 }

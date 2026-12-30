@@ -24,7 +24,7 @@ public class EnseignementDaoJdbc implements EnseignementDao {
             ps.setString(1, professorId);
             try (ResultSet rs = ps.executeQuery()){
                 while(rs.next()){
-                    lEs.add(map(rs));
+                    appendResult(rs,lEs);
                 }
                 return lEs;
             }
@@ -33,12 +33,23 @@ public class EnseignementDaoJdbc implements EnseignementDao {
         }
     }
 
-    private Enseignement map(ResultSet rs) throws SQLException{
+    private void appendResult(ResultSet rs, List<Enseignement> lEs) throws SQLException {
         String mention = rs.getString("mention");
         String niveau = rs.getString("niveau");
-        String subject = rs.getString("matiere");
-        Enseignement es = new Enseignement(rs.getString("prof_id"),mention, niveau, subject);
-        return es;
+        String matiere = rs.getString("matiere");
+        boolean in = false;
+        for(Enseignement e:lEs){
+            if(e.getMention().equals(mention)){
+                in = true;
+                if(!e.getNiveau().contains(niveau)){
+                    e.addToNiveaux(niveau);
+                }
+                e.addToSubject(matiere);
+            }
+        }
+        if(!in){
+            lEs.add(new Enseignement(rs.getString("prof_id"), mention, niveau, matiere));
+        }
     }
 
 }
