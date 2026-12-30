@@ -12,7 +12,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 public class SubjectDaoJdbc implements SubjectDao {
-    private static final String FIND_BY_NAME="SELECT matiere FROM matiere WHERE name=?";
+    private static final String FIND_BY_NAME="SELECT name FROM matiere WHERE name=?";
 
     @Override
     public Optional<Subject> findByName(String name){

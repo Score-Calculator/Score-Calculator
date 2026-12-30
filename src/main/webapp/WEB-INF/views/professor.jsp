@@ -25,7 +25,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="<c:url value='/css/professor.css' />">
+    <link rel="stylesheet" href="<c:url value='/src/main/webapp/css/score-entry.css' />">
 </head>
 
 <body>
