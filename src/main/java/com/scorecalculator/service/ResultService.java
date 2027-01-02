@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.util.List;
 import com.calculator.model.Notes;
 import dao.NoteDao;
-import exception.NoteInvalideException;
 
 public class ResultService 
 {
@@ -34,17 +33,17 @@ public class ResultService
         } 
         catch (NumberFormatException e) 
         {
-            // paramètre absent ou invalide : on prend le dernier semestre
+            //ne fait rien
         }
         return semestres.get(semestres.size() - 1);
     }
 
-    public Notes getNotes(int studentId, int semester) throws SQLException, NoteInvalideException 
+    public Notes getNotes(int studentId, int semester) throws SQLException 
     {
         return noteDao.findNotes(studentId, semester);
     }
 
-    // Moyenne déjà calculée par l'autre groupe (null si absente)
+    // Moyenne (null si absente)
     public Double getMoyenne(int studentId, int semester) throws SQLException 
     {
         return noteDao.findMoyenne(studentId, semester);
