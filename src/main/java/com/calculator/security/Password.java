@@ -1,4 +1,4 @@
-package com.calculator.model;
+package com.calculator.security;
 
 import org.mindrot.jbcrypt.BCrypt;
 

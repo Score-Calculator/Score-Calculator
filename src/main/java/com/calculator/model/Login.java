@@ -14,6 +14,10 @@ public class Login
         this.password=password;
         this.type=type;
     }
+    public Login()
+    {
+    	
+    }
     
     public String getId()
     {
@@ -30,5 +34,22 @@ public class Login
     public Integer getType() 
     {
     	return type;
+    }
+    
+    public void setId(String id)
+    {
+    	this.id=id;
+    }
+    public void setName(String name)
+    {
+    	this.name=name;
+    }
+    public void setPassword(String password) 
+    {
+    	this.password=password;
+    }
+    public void setType(int type) 
+    {
+    	this.type=type;
     }
 }
