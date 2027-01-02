@@ -1,4 +1,4 @@
-package mg.scorecalculator.web.professor;
+package com.scorecalculator.web.professor;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -12,10 +12,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.scorecalculator.exception.DataAccessException;
-import mg.scorecalculator.model.account.SessionUser;
-import mg.scorecalculator.model.roster.RosterRow;
-import mg.scorecalculator.service.ProfessorRosterService;
+import com.scorecalculator.exception.DataAccessException;
+import com.scorecalculator.model.account.SessionUser;
+import com.scorecalculator.model.roster.RosterRow;
+import com.scorecalculator.service.ProfessorRosterService;
 
 public class StudentRosterServlet extends HttpServlet{
 

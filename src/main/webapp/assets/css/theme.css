@@ -1,0 +1,125 @@
+/* Couleurs, polices et éléments de base communs à toutes les pages */
+:root
+{
+  --color-primary: #1f4e8c;
+  --color-primary-dark: #163a69;
+  --color-primary-soft: #e8eef7;
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-text: #1c2430;
+  --color-muted: #566070;
+  --color-border: #d5dbe5;
+  --color-success: #17683b;
+  --color-success-bg: #e6f4ec;
+  --color-danger: #a8231c;
+  --color-danger-bg: #fdecea;
+  --color-warning: #7a5200;
+  --color-warning-bg: #fff4d6;
+  --radius: 8px;
+  --space: 1rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after
+{
+  box-sizing: border-box;
+}
+
+html
+{
+  font-size: 16px;
+}
+
+body
+{
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3
+{
+  line-height: 1.25;
+  color: var(--color-primary-dark);
+}
+h1
+{
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+}
+h2
+{
+  font-size: 1.3rem;
+  margin: 1.75rem 0 .75rem;
+}
+
+a
+{
+  color: var(--color-primary);
+}
+a:hover
+{
+  color: var(--color-primary-dark);
+}
+
+:focus-visible
+{
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+/* Bouton commun (les formulaires gardent leurs styles dans forms.css) */
+.btn
+{
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover
+{
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+.btn--secondary
+{
+  color: var(--color-primary);
+  background: transparent;
+}
+.btn--secondary:hover
+{
+  color: #fff;
+}
+
+/* Petites étiquettes : résultats validés ou non */
+.badge
+{
+  display: inline-block;
+  padding: .1rem .6rem;
+  font-size: .85rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.badge--ok
+{
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+.badge--ko
+{
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.muted
+{
+  color: var(--color-muted);
+}

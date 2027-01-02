@@ -1,13 +1,13 @@
-package mg.scorecalculator.service;
+package com.scorecalculator.service;
 
 import java.util.List;
 
-import mg.scorecalculator.config.TransactionRunner;
-import mg.scorecalculator.dao.RosterDao;
-import mg.scorecalculator.exception.AccessDeniedException;
-import mg.scorecalculator.model.account.SessionUser;
-import mg.scorecalculator.model.roster.ProfessorSubject;
-import mg.scorecalculator.model.roster.RosterRow;
+import com.scorecalculator.config.TransactionRunner;
+import com.scorecalculator.dao.RosterDao;
+import com.scorecalculator.exception.AccessDeniedException;
+import com.scorecalculator.model.account.SessionUser;
+import com.scorecalculator.model.roster.ProfessorSubject;
+import com.scorecalculator.model.roster.RosterRow;
 
 public class ProfessorRosterService
 {
