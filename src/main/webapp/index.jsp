@@ -6,7 +6,7 @@
 </head>
 <body>
     <%
-        response.sendRedirect("professor");
+        response.sendRedirect("professor/scores");
     %>
 </body>
 </html>

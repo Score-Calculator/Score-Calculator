@@ -6,12 +6,15 @@ import com.calculator.dao.StudentDao;
 import com.calculator.model.Student;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.Optional;
+import java.util.List;
 
 public class StudentDaoJdbc implements StudentDao{
     private final String FIND_BY_ID="SELECT id, name, mention, niveau, mail FROM student WHERE id=?";
     private final String FIND_BY_NAME="SELECT id, name, mention, niveau, mail FROM student WHERE name=?";
     private final String FIND_BY_MAIL="SELECT id, name, mention, niveau, mail FROM student WHERE mail=?";
+    private final String FIND_BY_MENTION_AND_NIVEAU="SELECT id, name, mention, niveau, mail FROM student WHERE mention=? AND niveau=?";
 
     @Override
     public Optional<Student> findById(String id) {
@@ -49,6 +52,25 @@ public class StudentDaoJdbc implements StudentDao{
             }
         } catch (SQLException e){
             throw new DaoException("findByMail failed: ", e);
+        }
+    }
+
+    @Override
+    public List<Student> findByMentionAndNiveau(String mention, String niveau){
+        List<Student> students = new ArrayList<>();
+        try (Connection c = Database.getConnection();
+            PreparedStatement ps = c.prepareStatement(FIND_BY_MENTION_AND_NIVEAU);){
+            ps.setString(1,mention);
+            ps.setString(2, niveau);
+            try(ResultSet rs=ps.executeQuery()){
+                while(rs.next()){
+                    students.add(map(rs));
+                }
+                return students;
+            }
+        }
+        catch(SQLException e){
+            throw new DaoException("findByMentionAndNiveau failed: ", e);
         }
     }
 

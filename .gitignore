@@ -39,3 +39,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Brainmaxxing ###
+/brain/
+/.agents/
+/.claude/
+/CLAUDE.md

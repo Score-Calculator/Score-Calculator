@@ -2,6 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.calculator.model.Enseignement" %>
 <%@ page import="java.util.stream.Collectors"%>
+<%@ page import="com.calculator.model.Student" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%!
   private static String escapeHtml(String value) {
@@ -22,15 +23,16 @@
   String selectedMention = request.getParameter("mention");
   if (selectedMention == null || !mentions.contains(selectedMention)) selectedMention = mentions.isEmpty() ? "" : mentions.get(0);
   final String mentionForNiveaux = selectedMention;
-  List<String> niveaux = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention())).flatMap(e -> e.getNiveau().stream()).distinct().collect(Collectors.toList());
+  List<String> niveaux = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention())).map(Enseignement::getNiveau).distinct().collect(Collectors.toList());
   String selectedNiveau = request.getParameter("niveau");
   if (selectedNiveau == null || !niveaux.contains(selectedNiveau)) selectedNiveau = niveaux.isEmpty() ? "" : niveaux.get(0);
   final String niveauForMatieres = selectedNiveau;
-  List<String> matieres = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention()) && e.getNiveau().contains(niveauForMatieres)).flatMap(e -> e.getSubject().stream()).distinct().collect(Collectors.toList());
+  List<String> matieres = enseignements.stream().filter(e -> mentionForNiveaux.equals(e.getMention()) && niveauForMatieres.equals(e.getNiveau())).flatMap(e -> e.getSubject().stream()).distinct().collect(Collectors.toList());
   String selectedMatiere = request.getParameter("matiere");
   if (selectedMatiere == null || !matieres.contains(selectedMatiere)) selectedMatiere = matieres.isEmpty() ? "" : matieres.get(0);
   String selectedSemester = request.getParameter("semestre");
   if (selectedSemester == null) selectedSemester = "1";
+  List<Student> students = (List<Student>) request.getAttribute("students");
 %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -57,11 +59,11 @@
     <h1>Saisie des notes d'examen</h1>
     <p>Choisissez la mention, le niveau, le semestre et la matière. Seules vos affectations sont proposées.</p>
 
-    <form method="get" action="professor/scores">
+    <form method="get" action="scores">
       <section>
         <div>
           <label for="f-mention">Mention</label>
-          <select id="f-mention" name="mention">
+          <select id="f-mention" name="mention" onchange="this.form.submit()">
             <% for (String mention : mentions) { %>
             <option value="<%= escapeHtml(mention) %>"<%= mention.equals(selectedMention) ? " selected" : "" %>><%= escapeHtml(mention) %></option>
             <% } %>
@@ -70,7 +72,7 @@
 
         <div>
           <label for="f-niveau">Niveau</label>
-          <select id="f-niveau" name="niveau">
+          <select id="f-niveau" name="niveau" onchange="this.form.submit()">
             <% for (String niveau : niveaux) { %>
             <option value="<%= escapeHtml(niveau) %>"<%= niveau.equals(selectedNiveau) ? " selected" : "" %>><%= escapeHtml(niveau) %></option>
             <% } %>
@@ -79,7 +81,7 @@
 
         <div>
           <label for="f-semestre">Semestre</label>
-          <select id="f-semestre" name="semestre">
+          <select id="f-semestre" name="semestre" onchange="this.form.submit()">
             <% for (int i = 1; i <= 10; i++) { String semester = String.valueOf(i); %>
             <option value="<%= semester %>"<%= semester.equals(selectedSemester) ? " selected" : "" %>>S<%= semester %></option>
             <% } %>
@@ -88,7 +90,7 @@
 
         <div>
           <label for="f-matiere">Matière</label>
-          <select id="f-matiere" name="matiere">
+          <select id="f-matiere" name="matiere" onchange="this.form.submit()">
             <% for (String matiere : matieres) { %>
             <option value="<%= escapeHtml(matiere) %>"<%= matiere.equals(selectedMatiere) ? " selected" : "" %>><%= escapeHtml(matiere) %></option>
             <% } %>
@@ -97,18 +99,17 @@
       </section>
 
       <div id="assignment-data" hidden>
-        <% for (Enseignement e : enseignements) { for (String niveau : e.getNiveau()) { for (String matiere : e.getSubject()) { %>
-        <span data-mention="<%= escapeHtml(e.getMention()) %>" data-niveau="<%= escapeHtml(niveau) %>" data-matiere="<%= escapeHtml(matiere) %>"></span>
-        <% } } } %>
+        <% for (Enseignement e : enseignements) { for (String matiere : e.getSubject()) { %>
+        <span data-mention="<%= escapeHtml(e.getMention()) %>" data-niveau="<%= escapeHtml(e.getNiveau()) %>" data-matiere="<%= escapeHtml(matiere) %>"></span>
+        <% } } %>
       </div>
-      <button type="submit">Afficher</button>
     </form>
 
     <section>
       <h2>Anglais · Mention Informatique et Technologie · L1 · S1</h2>
       <p>8 étudiants</p>
 
-      <form method="post" action="professor/scores">
+      <form method="post" action="scores">
         <table border="1">
           <thead>
             <tr>
@@ -120,62 +121,15 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1</td>
-              <td>Andrianina Fanja</td>
-              <td>andrianina.fanja@example.com</td>
-              <td><input type="checkbox" checked> V</td>
-              <td><input type="text" name="note_1" value="12.00" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Rabearison Tiana</td>
-              <td>rabearison.tiana@example.com</td>
-              <td><input type="checkbox" checked> V</td>
-              <td><input type="text" name="note_2" value="14.00" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Randrianarisoa Mialy</td>
-              <td>randrianarisoa.mialy@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_5" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Rakotomalala Haja</td>
-              <td>rakotomalala.haja@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_6" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>Razanakoto Voahangy</td>
-              <td>razanakoto.voahangy@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_7" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>8</td>
-              <td>Ratsimbazafy Nirina</td>
-              <td>ratsimbazafy.nirina@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_8" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>9</td>
-              <td>Rasolofo Lova</td>
-              <td>rasolofo.lova@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_9" placeholder="–"></td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>Andriamasy Tahina</td>
-              <td>andriamasy.tahina@example.com</td>
-              <td><input type="checkbox"> NV</td>
-              <td><input type="text" name="note_10" placeholder="–"></td>
-            </tr>
+            <% for(Student student: students) {%>
+              <tr>
+                <td><%= student.getId() %></td>
+                <td><%= student.getName() %></td>
+                <td><%= student.getEmail() %></td>
+                <td><input type="checkbox"> NV</td>
+                <td><input type="text" name="note_1" placeholder="–"></td>
+              </tr>
+            <%}%>
           </tbody>
         </table>
 

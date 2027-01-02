@@ -37,7 +37,16 @@ public class EnseignementDaoJdbc implements EnseignementDao {
         String mention = rs.getString("mention");
         String niveau = rs.getString("niveau");
         String matiere = rs.getString("matiere");
-        lEs.add(new Enseignement(rs.getString("prof_id"), mention, niveau, matiere));
+        boolean in = false;
+        for(Enseignement e:lEs){
+            if(e.getMention().equals(mention) && e.getNiveau().equals(niveau)){
+                in = true;
+                e.addToSubjects(matiere);
+            }
+        }
+        if(!in){
+            lEs.add(new Enseignement(rs.getString("prof_id"), mention, niveau, matiere));
+        }
     }
 
 }
