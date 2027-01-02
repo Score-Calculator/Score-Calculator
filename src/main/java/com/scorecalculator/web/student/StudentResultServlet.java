@@ -58,7 +58,6 @@ public class StudentResultServlet extends HttpServlet
         {
             e.printStackTrace();
             request.setAttribute("erreur", "Impossible de charger vos notes pour le moment.");
-            request.getRequestDispatcher("/WEB-INF/views/erreur.jsp").forward(request, response);
         } 
        
     }
